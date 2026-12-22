@@ -89,13 +89,98 @@
   {
    "@type": "Product",
    "name": "선불 LTE 396",
-   "description": "KT망·LG U+망 선불 요금제. 데이터 10.3GB(소진 후 최대 3Mbps), 통화·문자 무제한.",
+   "description": "KT망·LG U+망 선불 요금제. 데이터 10.3GB(다 쓰면 최대 3Mbps로 계속 써요), 통화 무제한, 문자 무제한.",
    "brand": {
     "@id": "https://xn--v52b2zt3w8a23h.com/#org"
    },
    "offers": {
     "@type": "Offer",
     "price": "39600",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+     "@id": "https://xn--v52b2zt3w8a23h.com/#org"
+    }
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "선불 LTE 기본1",
+   "description": "KT망·LG U+망 선불 요금제. 데이터 300MB(데이터는 거의 안 쓰는 분께), 통화 50분, 문자 30건.",
+   "brand": {
+    "@id": "https://xn--v52b2zt3w8a23h.com/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "12100",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+     "@id": "https://xn--v52b2zt3w8a23h.com/#org"
+    }
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "선불 300MB 라이트",
+   "description": "KT망·LG U+망 선불 요금제. 데이터 300MB(다 쓰면 최대 1Mbps로 계속 (카톡 정도)), 통화 무제한, 문자 무제한.",
+   "brand": {
+    "@id": "https://xn--v52b2zt3w8a23h.com/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "33000",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+     "@id": "https://xn--v52b2zt3w8a23h.com/#org"
+    }
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "LTE 선불 459",
+   "description": "KT망 선불 요금제. 데이터 20.3GB(다 쓰면 최대 3Mbps로 계속 써요), 통화 무제한, 문자 무제한.",
+   "brand": {
+    "@id": "https://xn--v52b2zt3w8a23h.com/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "45900",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+     "@id": "https://xn--v52b2zt3w8a23h.com/#org"
+    }
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "선불 770",
+   "description": "KT망·LG U+망 선불 요금제. 데이터 11GB + 매일 2GB(한 달 약 71GB · 다 쓰면 최대 3Mbps), 통화 무제한, 문자 무제한.",
+   "brand": {
+    "@id": "https://xn--v52b2zt3w8a23h.com/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "77000",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+     "@id": "https://xn--v52b2zt3w8a23h.com/#org"
+    }
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "L망 선불 396(국제)",
+   "description": "LG U+망 선불 요금제. 데이터 300MB(다 쓰면 최대 3Mbps로 계속), 통화 무제한 + 국제전화, 문자 무제한.",
+   "brand": {
+    "@id": "https://xn--v52b2zt3w8a23h.com/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "48400",
     "priceCurrency": "KRW",
     "availability": "https://schema.org/InStock",
     "seller": {
@@ -274,7 +359,8 @@
   .opt{border:1.5px solid var(--line);border-radius:var(--r-md);padding:14px 16px;text-align:left;background:var(--cream);transition:all .15s}
   .opt b{display:block;font-size:15px}
   .opt span{font-size:13px;color:var(--ink-2)}
-  .opt:hover,.opt.on{border-color:var(--joy);background:var(--joy-tint)}
+  .opt.on{border-color:var(--joy);background:var(--joy-tint)}
+  @media (hover:hover){ .opt:hover{border-color:var(--joy);background:var(--joy-tint)} }
 
   /* ---------- Prep ---------- */
   .prep{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
@@ -509,7 +595,7 @@
   address{font-style:normal}
   /* ===== 요금제 (실제) ===== */
   .plans2{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:28px}
-  .plans2[hidden]{display:none}
+  .plans2[hidden],#panel-prepaid[hidden]{display:none}
   .feat{background:#fff;border:2px solid var(--joy);border-radius:var(--r-lg);box-shadow:0 18px 40px rgba(47,95,230,.16);display:grid;grid-template-columns:1fr 1.15fr;overflow:hidden;position:relative}
   .feat-l{padding:32px;background:linear-gradient(160deg,var(--joy-tint),#fff 70%);display:flex;flex-direction:column;align-items:flex-start}
   .feat .badge{position:static;margin-bottom:16px}
@@ -643,6 +729,87 @@
     .elig-sec .elig{padding:20px}
     .elig-sec .ec{font-size:13.5px;padding:9px 13px}
   }
+
+  /* ===== 30초 개통 진단 ===== */
+  .check-card{align-items:start}
+  .qz{min-width:0}
+  .qz-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .qz-step{font-size:13px;font-weight:900;color:var(--joy);white-space:nowrap}
+  .qz-bar{flex:1;height:6px;border-radius:99px;background:var(--joy-tint);overflow:hidden}
+  .qz-bar i{display:block;height:100%;width:33%;background:var(--joy);border-radius:99px;transition:width .35s ease}
+  .qz-back{font-size:13px;font-weight:800;color:var(--ink-2);white-space:nowrap;padding:4px 2px}
+  .qz-back:hover{color:var(--joy)}
+  .qz .opt{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .qz .opt:active{transform:scale(.98)}
+  .qz .opt.on{border-color:var(--joy);background:var(--joy-tint);box-shadow:0 0 0 3px rgba(47,95,230,.15)}
+  .qz-in{animation:qzIn .35s ease}
+  @keyframes qzIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .qz-res h3{font-size:20px;letter-spacing:-.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .qz-res h3 em{font-style:normal;color:var(--joy)}
+  .qz-res .now{font-size:12px;font-weight:900;border-radius:99px;padding:3px 10px;white-space:nowrap}
+  .qz-res .now.ok{background:#E3F7EC;color:#138A4B}
+  .qz-res .now.wait{background:#FFF3D6;color:#9A6500}
+  .qz-res > p{color:var(--ink-2);font-size:14.5px;margin-top:6px}
+  .qz-list{list-style:none;margin-top:14px;display:grid;gap:8px}
+  .qz-list li{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14.5px;line-height:1.5}
+  .qz-list li > i{font-style:normal;flex:none}
+  .qz-list li b{font-weight:800}
+  .qz-list li a{color:var(--joy);font-weight:800;white-space:nowrap}
+  .qz-btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .qz-btns .btn{flex:1;min-width:150px}
+  .qz-again{margin-top:12px;font-size:13px;font-weight:800;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:600px){
+    .qz .opt{padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .qz .opt b{font-size:15px}
+    .qz .opt span{white-space:nowrap}
+    .qz-res h3{font-size:18px}
+    .qz-list li{font-size:14px;padding:10px 12px}
+    .qz-btns .btn{min-width:0}
+  }
+
+  /* ===== 상황별 요금제 추천 ===== */
+  .sit{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+  .sit-c{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:800;color:var(--ink-2);white-space:nowrap;transition:all .15s;-webkit-tap-highlight-color:transparent}
+  .sit-c span{font-size:15px}
+  .sit-c.on{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(20,33,61,.18)}
+  @media (hover:hover){ .sit-c:not(.on):hover{border-color:var(--joy);color:var(--joy)} }
+  #planBox{margin-top:18px}
+  #planBox.swap .feat,#planBox.swap #planAlt > *{animation:qzIn .35s ease}
+  #planAlt{display:flex}
+  #planAlt > *{flex:1}
+  .feat-btns{display:grid;gap:8px}
+  .feat-btns .btn-line{height:48px;font-size:15px;font-weight:800;cursor:pointer}
+  .alt-plan{background:#fff;border:1.5px solid var(--line);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:8px}
+  .alt-k{font-size:12px;font-weight:900;color:var(--joy)}
+  .alt-who{font-size:16px;line-height:1.4}
+  .alt-plan h4{font-size:19px;letter-spacing:-.4px;margin-top:2px}
+  .alt-price{font-size:14px;color:var(--ink-2);font-weight:700}
+  .alt-price strong{font-size:28px;color:var(--ink);letter-spacing:-1px}
+  .alt-plan ul{list-style:none;display:grid;gap:5px;font-size:14px;margin-top:2px}
+  .alt-plan ul small{color:var(--ink-2);font-size:12px}
+  .alt-go{margin-top:auto;padding-top:10px;text-align:left;font-weight:800;color:var(--joy);font-size:14.5px;cursor:pointer}
+  .all-plans{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:0 20px}
+  .all-plans summary{list-style:none;cursor:pointer;padding:16px 28px 16px 0;font-weight:800;position:relative}
+  .all-plans summary::-webkit-details-marker{display:none}
+  .all-plans summary small{color:var(--ink-2);font-weight:700}
+  .all-plans summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:22px;color:var(--ink-2);transition:transform .2s}
+  .all-plans[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+  .ap-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
+  .all-plans table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px;font-variant-numeric:tabular-nums}
+  .all-plans th,.all-plans td{padding:10px 8px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}
+  .all-plans thead th{font-size:12.5px;color:var(--ink-2);font-weight:800;border-top:0}
+  .all-plans tbody th{font-weight:800}
+  .all-plans td:last-child{text-align:right}
+  .ap-more{font-size:13.5px;color:var(--ink-2);padding:12px 0 16px}
+  .ap-more a{color:var(--joy);font-weight:800}
+  .r-lines em{font-style:normal}
+  .r-swap{font-size:12px;font-weight:800;color:var(--joy);text-decoration:underline;text-underline-offset:2px;margin-left:2px;white-space:nowrap}
+  @media (max-width:600px){
+    .sit{flex-wrap:nowrap;overflow-x:auto;margin:20px -16px 0;padding:2px 16px 6px;scrollbar-width:none}
+    .sit::-webkit-scrollbar{display:none}
+    .sit-c{padding:9px 14px;font-size:14px}
+    .alt-plan{padding:20px}
+  }
 </style>
 </head>
 <body>
@@ -654,7 +821,7 @@
   <div class="wrap nav">
     <a href="./" class="logo" aria-label="조이모바일 홈"><img src="assets/joy-mascot.webp" width="38" height="38" alt="조이모바일 로고"><span>조이<b>모바일</b></span></a>
     <nav class="menu">
-      <a href="https://www.n-telecom.co.kr/joymobile/view/open/selfopen_explain.aspx" target="_blank" rel="noopener">셀프개통</a><a href="#receipt">절약 계산기</a><a href="#elig">개통 가능 확인</a><a href="#plans">요금제</a><a href="#prep">유심 구매</a><a href="#faq">자주 묻는 질문</a>
+      <a href="https://www.n-telecom.co.kr/joymobile/view/open/selfopen_explain.aspx" target="_blank" rel="noopener">셀프개통</a><a href="#receipt">절약 계산기</a><a href="#elig">개통 가능 확인</a><a href="#plans">요금제</a><a href="https://www.n-telecom.co.kr/joymobile/view/buyusim/buyusim_step1.aspx" target="_blank" rel="noopener">유심 구매</a><a href="#faq">자주 묻는 질문</a>
     </nav>
     <div class="nav-cta">
       <a href="tel:01044862532" class="btn btn-line btn-sm">📞 010-4486-2532</a>
@@ -684,7 +851,7 @@
           <div class="r-cut"></div>
           <ul class="r-lines">
             <li><span>지금 요금제</span><b>월 <i id="rNow">75,000</i>원</b></li>
-            <li><span>조이모바일 선불 LTE 396</span><b>월 39,600원</b></li>
+            <li><span>조이모바일 <em id="rPlanName">선불 LTE 396</em> <a href="#plans" class="r-swap">바꾸기</a></span><b>월 <i id="rPlan">39,600</i>원</b></li>
             <li class="diff"><span>한 달에</span><b><i id="rMonth">35,400</i>원 절약</b></li>
           </ul>
           <div class="r-cut"></div>
@@ -769,12 +936,11 @@
       <h2>나한테 맞는 개통 방법은?</h2>
       <p class="sub">질문 3개면 방법과 준비물을 알려드려요.</p>
     </div>
-    <div>
-      <p class="q"><span class="n">Q1.</span> 지금 쓰는 번호, 그대로 쓰실 건가요?</p>
-      <div class="opts">
-        <button class="opt on"><b>네, 번호 그대로</b><span>번호이동</span></button>
-        <button class="opt"><b>새 번호로 할래요</b><span>신규개통</span></button>
-        <button class="opt"><b>잘 모르겠어요</b><span>상담으로 안내</span></button>
+    <div class="qz" id="qz">
+      <div class="qz-top"><span class="qz-step" id="qzStep">Q1 / 3</span><span class="qz-bar"><i id="qzBar"></i></span><button type="button" class="qz-back" id="qzBack" hidden>← 이전</button></div>
+      <div id="qzBody" aria-live="polite">
+        <p class="q"><span class="n">Q1.</span> 지금 쓰는 번호, 그대로 쓰실 건가요?</p>
+        <div class="opts"><button type="button" class="opt"><b>네, 번호 그대로</b><span>번호이동</span></button><button type="button" class="opt"><b>새 번호로 할래요</b><span>신규가입</span></button><button type="button" class="opt"><b>잘 모르겠어요</b><span>차이부터 알려드려요</span></button></div>
       </div>
     </div>
   </div>
@@ -786,7 +952,7 @@
     <div class="eyebrow">개통 준비물</div>
     <h2>선불폰 개통 준비물, 딱 세 가지</h2>
     <div class="prep reveal" id="prep">
-      <div class="prep-item"><div class="num">1</div><div><h3>조이모바일 전용 유심</h3><p>쓰던 유심은 다시 못 써요. KT망은 바로유심(이마트24·CU·GS25), LG U+망은 모두의 원칩(이마트24·B마트 등)에서 사요.</p><a href="https://www.n-telecom.co.kr/joymobile/view/open/selfopen_explain.aspx" target="_blank" rel="noopener">유심 구매하기 →</a></div></div>
+      <div class="prep-item"><div class="num">1</div><div><h3>조이모바일 전용 유심</h3><p>쓰던 유심은 다시 못 써요. KT망은 바로유심(이마트24·CU·GS25), LG U+망은 모두의 원칩(이마트24·B마트 등)에서 사요.</p><a href="https://www.n-telecom.co.kr/joymobile/view/buyusim/buyusim_step1.aspx" target="_blank" rel="noopener">유심 구매하기 →</a></div></div>
       <div class="prep-item"><div class="num">2</div><div><h3>본인인증</h3><p>본인 명의로 인증하면 돼요. K망은 '알뜰폰-KT', L망은 '알뜰폰-LG'를 골라요.</p><a href="http://pf.kakao.com/_qLfxiX/chat" target="_blank" rel="noopener">인증이 안 된다면 →</a></div></div>
       <div class="prep-item"><div class="num">3</div><div><h3>개통 당일 첫 충전</h3><p>요금제 월 기본료를 개통 당일까지 충전해야 써요. 안 하면 다음 날 정지될 수 있어요.</p><a href="#plans">요금제 보기 →</a></div></div>
     </div>
@@ -799,35 +965,51 @@
     <div class="plans-head">
       <div>
         <div class="eyebrow">요금제</div>
-        <h2>조이몬이 추천하는 선불 요금제</h2>
-        <p class="sub">매달 기본료가 차감되는 충전식 선불 요금제예요.</p>
+        <h2>어떻게 쓰세요? 맞는 선불 요금제를 골라드려요</h2>
+        <p class="sub">쓰는 모습을 고르면 조이몬이 요금제를 추천해요. 매달 기본료가 차감되는 충전식이에요.</p>
       </div>
       <div class="tabs"><button class="tab on" data-p="panel-prepaid">선불폰</button><button class="tab" data-p="panel-mvno">알뜰폰</button></div>
     </div>
-    <div class="plans2 reveal" id="panel-prepaid">
-      <div class="feat">
+    <div id="panel-prepaid">
+    <div class="sit" role="group" aria-label="쓰는 모습 고르기"><button type="button" class="sit-c" data-s="call" aria-pressed="false"><span>📞</span>전화·문자만 해요</button><button type="button" class="sit-c" data-s="callmany" aria-pressed="false"><span>☎️</span>전화 많이, 데이터 조금</button><button type="button" class="sit-c on" data-s="normal" aria-pressed="true"><span>📱</span>카톡·검색·유튜브 조금</button><button type="button" class="sit-c" data-s="video" aria-pressed="false"><span>🎬</span>영상을 자주 봐요</button><button type="button" class="sit-c" data-s="heavy" aria-pressed="false"><span>🔥</span>데이터 걱정 없이</button><button type="button" class="sit-c" data-s="intl" aria-pressed="false"><span>🌏</span>국제전화도 써요</button></div>
+    <div class="plans2 reveal" id="planBox">
+      <div class="feat" id="planMain">
         <div class="feat-l">
-          <span class="badge">👍 조이몬 추천</span>
-          <div class="nets"><span>KT망</span><span>LG U+망</span><em>둘 다 가능</em></div>
-          <h3>선불 LTE 396</h3>
-          <div class="price"><small>월</small><strong>39,600</strong><small>원</small></div>
-          <p class="perday">하루 약 <b>1,320원</b>꼴 <small>(30일 기준)</small></p>
+          <span class="badge" id="pmWho">👍 가장 많이 고르는 기본 요금제</span>
+          <div class="nets" id="pmNets"><span>KT망</span><span>LG U+망</span><em>둘 다 가능</em></div>
+          <h3 id="pmName">선불 LTE 396</h3>
+          <div class="price"><small>월</small><strong id="pmPrice">39,600</strong><small>원</small></div>
+          <p class="perday">하루 약 <b id="pmDay">1,320원</b>꼴 <small>(30일 기준)</small></p>
         </div>
         <div class="feat-r">
-          <ul class="spec2">
+          <ul class="spec2" id="pmSpec">
             <li><span class="ic">📶</span><div><b>데이터 10.3GB</b><small>다 쓰면 최대 3Mbps로 계속 써요</small></div></li>
-            <li><span class="ic">📞</span><div><b>통화 무제한</b><small>대표번호·영상통화는 부가통화 제공량까지</small></div></li>
+            <li><span class="ic">📞</span><div><b>통화 무제한</b><small>영상·부가통화는 제공량까지</small></div></li>
             <li><span class="ic">💬</span><div><b>문자 무제한</b><small>매달 기본료 차감, 충전해서 써요</small></div></li>
           </ul>
-          <a href="https://www.n-telecom.co.kr/joymobile/view/open/selfopen_explain.aspx" class="btn btn-joy" target="_blank" rel="noopener">선불 LTE 396으로 개통하기 →</a>
+          <div class="feat-btns">
+            <a href="https://www.n-telecom.co.kr/joymobile/view/open/selfopen_explain.aspx" class="btn btn-joy" target="_blank" rel="noopener">이 요금제로 셀프개통 →</a>
+            <button type="button" class="btn btn-line" data-calc="p396" id="pmCalc">🧾 이 요금제로 절약 계산</button>
+          </div>
         </div>
       </div>
+      <div id="planAlt">
       <a href="http://pf.kakao.com/_qLfxiX/chat" target="_blank" rel="noopener" class="more-plan">
         <span class="em">🤔</span>
-        <b>데이터가 더 필요하거나<br>덜 필요하다면?</b>
-        <p>쓰는 양을 알려주시면 맞는 요금제를 카톡으로 골라드려요.</p>
+        <b>내 사용량을 잘 모르겠다면?</b>
+        <p>한 달에 데이터·통화를 얼마나 쓰는지 알려주시면 카톡으로 골라드려요.</p>
         <span class="go">카톡으로 추천받기 →</span>
       </a>
+      </div>
+    </div>
+    <details class="all-plans">
+      <summary>선불 요금제 한눈에 보기 <small>(10개)</small></summary>
+      <div class="ap-scroll"><table>
+        <thead><tr><th>요금제</th><th>통신망</th><th>데이터</th><th>통화</th><th>문자</th><th>월 요금</th></tr></thead>
+        <tbody><tr><th>선불 LTE 기본1</th><td>KT·LG U+</td><td>300MB</td><td>50분</td><td>30건</td><td><b>12,100원</b></td></tr><tr><th>L망 선불 300분</th><td>LG U+</td><td>300MB</td><td>300분</td><td>300건</td><td><b>20,800원</b></td></tr><tr><th>선불 300MB 라이트</th><td>KT·LG U+</td><td>300MB</td><td>무제한</td><td>무제한</td><td><b>33,000원</b></td></tr><tr><th>선불 LTE 396</th><td>KT·LG U+</td><td>10.3GB</td><td>무제한</td><td>무제한</td><td><b>39,600원</b></td></tr><tr><th>LTE 선불 459</th><td>KT</td><td>20.3GB</td><td>무제한</td><td>무제한</td><td><b>45,900원</b></td></tr><tr><th>L망 5G 선불 20GB+</th><td>LG U+</td><td>20GB</td><td>무제한</td><td>무제한</td><td><b>46,400원</b></td></tr><tr><th>L망 선불 396(국제)</th><td>LG U+</td><td>300MB</td><td>무제한 + 국제전화</td><td>무제한</td><td><b>48,400원</b></td></tr><tr><th>선불 770</th><td>KT·LG U+</td><td>11GB + 매일 2GB</td><td>무제한</td><td>무제한</td><td><b>77,000원</b></td></tr><tr><th>L망 선불 770(국제)</th><td>LG U+</td><td>11GB + 매일 2GB</td><td>무제한 + 국제전화</td><td>무제한</td><td><b>85,800원</b></td></tr><tr><th>선불 LTE 비디오</th><td>KT</td><td>100GB</td><td>무제한</td><td>무제한</td><td><b>85,900원</b></td></tr></tbody>
+      </table></div>
+      <p class="ap-more">이 밖의 요금제는 <a href="https://www.n-telecom.co.kr/joymobile/view/plan/phone_plan.aspx" target="_blank" rel="noopener">전체 요금제 보기 →</a></p>
+    </details>
     </div>
     <div class="plans2" id="panel-mvno" hidden>
       <a href="http://pf.kakao.com/_qLfxiX/chat" target="_blank" rel="noopener" class="more-plan wide">
@@ -837,7 +1019,7 @@
         <span class="go">카톡으로 물어보기 →</span>
       </a>
     </div>
-    <p class="note">※ 개통 당일까지 월 기본료를 충전해야 써요. 부가서비스는 따로 충전이 필요해요.</p>
+    <p class="note">※ 2026년 12월 앤플랫폼 요금표 기준이며 요금은 바뀔 수 있어요. 개통 당일까지 월 기본료를 충전해야 써요. 부가서비스는 따로 충전이 필요해요.</p>
   </div>
 </section>
 
@@ -924,10 +1106,75 @@
 
 
 <script>
-  // 시안용 간단 인터랙션
-  document.querySelectorAll('.opts .opt').forEach(b=>b.addEventListener('click',()=>{
-    document.querySelectorAll('.opts .opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  }));
+  // 30초 개통 진단
+  (function(){
+    const SELF_URL='https://www.n-telecom.co.kr/joymobile/view/open/selfopen_explain.aspx', KAKAO='http://pf.kakao.com/_qLfxiX/chat';
+    const Q=[
+      {q:'지금 쓰는 번호, 그대로 쓰실 건가요?',o:[['move','네, 번호 그대로','번호이동'],['new','새 번호로 할래요','신규가입'],['dk','잘 모르겠어요','차이부터 알려드려요']]},
+      {q:'조이모바일 전용 유심, 준비됐나요?',o:[['k','KT망 유심 있어요','바로유심'],['l','LG U+망 유심 있어요','모두의 원칩'],['none','아직 없어요','사는 곳 알려드려요']]},
+      {q:'본인 명의로 본인인증 할 수 있나요?',o:[['ok','네, 할 수 있어요','본인 명의 인증'],['no','안 되거나 잘 몰라요','상담으로 도와드려요'],['minor','미성년자예요','보호자 서류 필요']]}
+    ];
+    const body=document.getElementById('qzBody'), step=document.getElementById('qzStep'), bar=document.getElementById('qzBar'), back=document.getElementById('qzBack');
+    let ans=[], cur=0;
+    const anim=el=>{el.classList.remove('qz-in');void el.offsetWidth;el.classList.add('qz-in');};
+    function showQ(n){
+      cur=n; step.textContent='Q'+(n+1)+' / 3'; bar.style.width=((n+1)/3*100)+'%'; back.hidden=n===0;
+      const d=Q[n];
+      body.innerHTML='<p class="q"><span class="n">Q'+(n+1)+'.</span> '+d.q+'</p><div class="opts">'+
+        d.o.map(o=>'<button type="button" class="opt'+(ans[n]===o[0]?' on':'')+'" data-v="'+o[0]+'"><b>'+o[1]+'</b><span>'+o[2]+'</span></button>').join('')+'</div>';
+      anim(body);
+    }
+    function nowState(kind){
+      const d=new Date(), m=d.getHours()*60+d.getMinutes(), sun=d.getDay()===0;
+      if(kind==='move'){
+        if(sun) return ['wait','오늘(일요일)은 번호이동 불가 · 월요일 10:00부터'];
+        if(m<600) return ['wait','오늘 10:00부터 가능'];
+        if(m>=1190) return ['wait','오늘은 마감 · 내일 10:00부터'];
+        return ['ok','지금 바로 가능'];
+      }
+      if(m<480) return ['wait','오늘 08:00부터 가능'];
+      if(m>=1310) return ['wait','오늘은 마감 · 내일 08:00부터'];
+      return ['ok','지금 바로 가능'];
+    }
+    function result(){
+      step.textContent='진단 결과'; bar.style.width='100%'; back.hidden=false; cur=3;
+      const [a1,a2,a3]=ans; let h='';
+      if(a3!=='ok'){
+        h='<h3>💬 상담으로 바로 도와드릴게요</h3><p>'+(a3==='minor'
+          ?'미성년자는 셀프개통이 안 되고 보호자 서류가 필요해요. 카톡·전화로 문의해 주시면 방법을 알려드려요.'
+          :'셀프개통은 본인 명의 본인인증이 꼭 필요해요. 인증이 막히는 이유를 같이 찾아 드릴게요.')+'</p>'+
+          '<ul class="qz-list"><li><i>🕘</i><span>상담 시간 <b>평일 09:30–18:30</b> (점심 12:30–14:30)</span></li>'+
+          (a2==='none'?'<li><i>💳</i><span>유심은 상담 후에 사도 늦지 않아요. 쓰던 유심은 다시 못 써요.</span></li>':'')+'</ul>'+
+          '<div class="qz-btns"><a class="btn btn-kakao" href="'+KAKAO+'" target="_blank" rel="noopener">카톡으로 물어보기</a><a class="btn btn-line" href="tel:01044862532">📞 전화 상담</a></div>';
+      }else{
+        const kind=a1==='dk'?'new':a1, st=nowState(kind);
+        const title=a1==='move'?'번호 그대로, <em>번호이동</em> 셀프개통':a1==='new'?'새 번호로, <em>신규가입</em> 셀프개통':'집에서 바로 <em>셀프개통</em> 할 수 있어요';
+        const li=[];
+        if(a1==='dk') li.push(['🔁','<span>쓰던 번호를 계속 쓰려면 <b>번호이동</b>, 새 번호를 받으려면 <b>신규가입</b>을 고르면 돼요.</span>']);
+        if(a2==='none') li.push(['💳','<span><b>전용 유심 먼저 사기</b> · KT망은 바로유심(이마트24·CU·GS25), LG U+망은 모두의 원칩(이마트24·B마트·지하철역 자판기 등). 쓰던 유심은 다시 못 써요. <a href="https://www.n-telecom.co.kr/joymobile/view/buyusim/buyusim_step1.aspx" target="_blank" rel="noopener">유심 구매 →</a></span>']);
+        else li.push(['💳','<span>유심 준비 완료 · 본인인증 때 통신사는 <b>'+(a2==='k'?"'알뜰폰 - KT'":"'알뜰폰 - LG'")+'</b>를 골라요.</span>']);
+        if(a1==='move') li.push(['🕘','<span>번호이동은 <b>10:00–19:50</b> · 일요일·신정·설·추석은 셀프개통이 안 돼요. 인증은 하루 7회까지예요.</span>']);
+        else if(a1==='new') li.push(['🕘','<span>신규가입은 <b>08:00–21:50</b> · 그날 못 끝내면 다음 날 처음부터 다시 해요.</span>']);
+        else li.push(['🕘','<span>신규가입 <b>08:00–21:50</b> · 번호이동 <b>10:00–19:50</b> (일요일·명절 당일 번호이동 불가)</span>']);
+        li.push(['🔋','<span>개통한 날 <b>첫 충전</b>까지 하면 끝이에요.</span>']);
+        h='<h3>✅ '+title+(a1==='dk'?'':' <span class="now '+st[0]+'">'+st[1]+'</span>')+'</h3><p>준비물만 확인하고 시작하세요. 막히면 카톡·전화로 도와드려요.</p>'+
+          '<ul class="qz-list">'+li.map(x=>'<li><i>'+x[0]+'</i>'+x[1]+'</li>').join('')+'</ul>'+
+          '<div class="qz-btns"><a class="btn btn-joy" href="'+SELF_URL+'" target="_blank" rel="noopener">'+(a2==='none'?'셀프개통 미리 보기 →':'셀프개통 시작하기 →')+'</a><a class="btn btn-kakao" href="'+KAKAO+'" target="_blank" rel="noopener">카톡 상담</a></div>';
+      }
+      body.innerHTML='<div class="qz-res">'+h+'<button type="button" class="qz-again">↺ 처음부터 다시</button></div>';
+      anim(body);
+      if(a3==='ok' && a2!=='none' && typeof burst==='function') burst();
+    }
+    body.addEventListener('click',e=>{
+      if(e.target.closest('.qz-again')){ans=[];showQ(0);return;}
+      const b=e.target.closest('.opt'); if(!b||!b.dataset.v&&cur!==0) return;
+      const v=b.dataset.v||['move','new','dk'][[...b.parentNode.children].indexOf(b)];
+      body.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));
+      ans[cur]=v; ans.length=cur+1;
+      setTimeout(()=>cur<2?showQ(cur+1):result(),220);
+    });
+    back.addEventListener('click',()=>{ showQ(cur===3?2:Math.max(0,cur-1)); });
+  })();
   document.querySelectorAll('.tabs .tab').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('.tabs .tab').forEach(x=>{x.classList.remove('on');document.getElementById(x.dataset.p).hidden=true;});
     b.classList.add('on');document.getElementById(b.dataset.p).hidden=false;
@@ -966,7 +1213,7 @@
   const timer=setInterval(tick,1000); tick();
 
   // 영수증 절약 계산기
-  const PLAN=39600, MAX=500000;
+  let PLAN=39600; const MAX=500000;
   const fmt=n=>n.toLocaleString('ko-KR');
   const myBill=document.getElementById('myBill');
   const d=new Date(); document.getElementById('rDate').textContent=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
@@ -994,7 +1241,7 @@
     const y3=month*36, fun=document.getElementById('rFun');
     const wrap=document.getElementById('receipt'); wrap.classList.toggle('zero',month===0);
     if(!bill) fun.textContent='👆 지금 내는 월 요금을 넣어 보세요';
-    else if(month===0) fun.textContent='👍 이미 알뜰하게 쓰고 계세요! 데이터가 더 필요하면 카톡으로 물어보세요';
+    else if(month===0) fun.textContent=PLAN>12100?'👍 이미 알뜰하게 쓰고 계세요! 아래 요금제에서 더 가벼운 요금제도 비교해 보세요':'👍 이미 알뜰하게 쓰고 계세요!';
     else if(y3>=1500000) fun.textContent='📱 36개월이면 새 휴대폰 한 대 값을 아껴요';
     else if(y3>=600000) fun.textContent='✈️ 36개월이면 제주도 왕복 항공권 '+Math.floor(y3/100000)+'장 값이에요';
     else if(y3>=100000) fun.textContent='🍗 36개월이면 치킨 '+Math.floor(y3/22000)+'마리 값이에요';
@@ -1013,6 +1260,49 @@
     receipt.touched=true; receipt();
   }));
   receipt();
+
+  // 상황별 요금제 추천
+  const PLANS={"basic1": {"n": "선불 LTE 기본1", "p": 12100, "net": "KL", "d": "데이터 300MB", "dn": "데이터는 거의 안 쓰는 분께", "c": "통화 50분", "cn": "", "m": "문자 30건", "mn": ""}, "l300": {"n": "L망 선불 300분", "p": 20800, "net": "L", "d": "데이터 300MB", "dn": "다 쓰면 최대 400Kbps로 계속", "c": "통화 300분", "cn": "", "m": "문자 300건", "mn": ""}, "lite": {"n": "선불 300MB 라이트", "p": 33000, "net": "KL", "d": "데이터 300MB", "dn": "다 쓰면 최대 1Mbps로 계속 (카톡 정도)", "c": "통화 무제한", "cn": "영상·부가통화는 제공량까지", "m": "문자 무제한", "mn": ""}, "p396": {"n": "선불 LTE 396", "p": 39600, "net": "KL", "d": "데이터 10.3GB", "dn": "다 쓰면 최대 3Mbps로 계속 써요", "c": "통화 무제한", "cn": "영상·부가통화는 제공량까지", "m": "문자 무제한", "mn": ""}, "k459": {"n": "LTE 선불 459", "p": 45900, "net": "K", "d": "데이터 20.3GB", "dn": "다 쓰면 최대 3Mbps로 계속 써요", "c": "통화 무제한", "cn": "영상·부가통화 30분", "m": "문자 무제한", "mn": ""}, "l5g": {"n": "L망 5G 선불 20GB+", "p": 46400, "net": "L", "d": "데이터 20GB", "dn": "다 쓰면 최대 3Mbps · 5G 요금제예요", "c": "통화 무제한", "cn": "영상·부가통화 50분", "m": "문자 무제한", "mn": ""}, "p770": {"n": "선불 770", "p": 77000, "net": "KL", "d": "데이터 11GB + 매일 2GB", "dn": "한 달 약 71GB · 다 쓰면 최대 3Mbps", "c": "통화 무제한", "cn": "영상·부가통화는 제공량까지", "m": "문자 무제한", "mn": ""}, "video": {"n": "선불 LTE 비디오", "p": 85900, "net": "K", "d": "데이터 100GB", "dn": "다 쓰면 최대 5Mbps로 계속 써요", "c": "통화 무제한", "cn": "영상·부가통화 300분", "m": "문자 무제한", "mn": ""}, "l396i": {"n": "L망 선불 396(국제)", "p": 48400, "net": "L", "d": "데이터 300MB", "dn": "다 쓰면 최대 3Mbps로 계속", "c": "통화 무제한 + 국제전화", "cn": "국제전화 하루 20분 포함", "m": "문자 무제한", "mn": ""}, "l770i": {"n": "L망 선불 770(국제)", "p": 85800, "net": "L", "d": "데이터 11GB + 매일 2GB", "dn": "다 쓰면 최대 3Mbps", "c": "통화 무제한 + 국제전화", "cn": "국제전화 하루 20분 포함", "m": "문자 무제한", "mn": ""}};
+  const SITS={"call": {"e": "📞", "t": "전화·문자만 해요", "main": "basic1", "who": "받는 전화 위주 · 세컨폰 · 어르신 폰", "alt": "l300", "altWho": "전화를 자주 건다면"}, "callmany": {"e": "☎️", "t": "전화 많이, 데이터 조금", "main": "lite", "who": "통화는 마음껏, 데이터는 카톡 정도", "alt": "l300", "altWho": "통화 300분이면 충분하다면"}, "normal": {"e": "📱", "t": "카톡·검색·유튜브 조금", "main": "p396", "who": "가장 많이 고르는 기본 요금제", "alt": null, "altWho": null}, "video": {"e": "🎬", "t": "영상을 자주 봐요", "main": "k459", "who": "유튜브·영상을 자주 본다면 (KT망)", "alt": "l5g", "altWho": "LG U+망으로 쓴다면"}, "heavy": {"e": "🔥", "t": "데이터 걱정 없이", "main": "p770", "who": "매일 2GB씩 다시 채워져요", "alt": "video", "altWho": "한 달 100GB가 필요하다면"}, "intl": {"e": "🌏", "t": "국제전화도 써요", "main": "l396i", "who": "해외 가족·지인과 자주 통화한다면", "alt": "l770i", "altWho": "데이터도 넉넉하게 쓰려면"}};
+
+  const NETS=n=>[...n].map(x=>x==='K'?'<span>KT망</span>':'<span>LG U+망</span>').join('')+(n==='KL'?'<em>둘 다 가능</em>':'');
+  const won=n=>n.toLocaleString('ko-KR');
+  function setPlan(k){
+    const q=PLANS[k]; PLAN=q.p;
+    document.getElementById('rPlanName').textContent=q.n;
+    document.getElementById('rPlan').textContent=won(q.p);
+    document.getElementById('rNote').textContent=q.n+'(월 '+won(q.p)+'원) 기준 · 부가서비스 제외 · '+q.d.replace('데이터 ','데이터 ')+', '+q.c+', '+q.m;
+    receipt.touched=true; receipt();
+  }
+  function showSit(k){
+    const S=SITS[k], q=PLANS[S.main];
+    document.querySelectorAll('.sit-c').forEach(b=>{const on=b.dataset.s===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+    document.getElementById('pmWho').textContent='👍 '+S.who;
+    document.getElementById('pmNets').innerHTML=NETS(q.net);
+    document.getElementById('pmName').textContent=q.n;
+    document.getElementById('pmPrice').textContent=won(q.p);
+    document.getElementById('pmDay').textContent=won(Math.floor(q.p/30))+'원';
+    document.getElementById('pmSpec').innerHTML=[['📶',q.d,q.dn],['📞',q.c,q.cn],['💬',q.m,q.mn||'매달 기본료 차감, 충전해서 써요']]
+      .map(r=>'<li><span class="ic">'+r[0]+'</span><div><b>'+r[1]+'</b>'+(r[2]?'<small>'+r[2]+'</small>':'')+'</div></li>').join('');
+    document.getElementById('pmCalc').dataset.calc=S.main;
+    const alt=document.getElementById('planAlt');
+    if(S.alt){
+      const a=PLANS[S.alt];
+      alt.innerHTML='<div class="alt-plan"><span class="alt-k">이런 분은 이것도</span><b class="alt-who">'+S.altWho+'</b>'+
+        '<div class="nets">'+NETS(a.net)+'</div><h4>'+a.n+'</h4><div class="alt-price">월 <strong>'+won(a.p)+'</strong>원</div>'+
+        '<ul><li>📶 '+a.d+'</li><li>📞 '+a.c+(a.cn?' <small>('+a.cn+')</small>':'')+'</li><li>💬 '+a.m+'</li></ul>'+
+        '<button type="button" class="alt-go" data-calc="'+S.alt+'">🧾 이 요금제로 절약 계산</button></div>';
+    }else{
+      alt.innerHTML='<a href="http://pf.kakao.com/_qLfxiX/chat" target="_blank" rel="noopener" class="more-plan"><span class="em">🤔</span><b>내 사용량을 잘 모르겠다면?</b><p>한 달에 데이터·통화를 얼마나 쓰는지 알려주시면 카톡으로 골라드려요.</p><span class="go">카톡으로 추천받기 →</span></a>';
+    }
+    const box=document.getElementById('planBox'); box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap');
+  }
+  document.querySelectorAll('.sit-c').forEach(b=>b.addEventListener('click',()=>showSit(b.dataset.s)));
+  document.getElementById('plans').addEventListener('click',e=>{
+    const b=e.target.closest('[data-calc]'); if(!b) return;
+    setPlan(b.dataset.calc);
+    document.getElementById('receipt').scrollIntoView({behavior:'smooth',block:'center'});
+  });
 
   // 개통 가능 즉시 체크
   const ELIG={
