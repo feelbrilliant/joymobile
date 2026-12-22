@@ -463,23 +463,7 @@
   .rot{display:inline-block;color:#fff;background:var(--joy);padding:0 .22em;border-radius:.18em;line-height:1.15;box-shadow:0 10px 24px rgba(47,95,230,.28)}
   .rot-line{height:1.25em;padding-top:.02em;margin-bottom:.12em}
 
-  /* 개통 가능 즉시 체크 */
-  .elig{margin-top:24px;background:#fff;border:1.5px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--shadow);position:relative}
-  .elig-q{font-weight:800;font-size:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}
-  .elig-q small{font-size:12px;font-weight:700;color:var(--ink-2);white-space:nowrap}
-  .elig-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .ec{border:1.5px solid var(--line);background:var(--cream);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;transition:all .15s}
-  .ec:hover{border-color:var(--joy-soft)}
-  .ec.on{background:var(--joy);border-color:var(--joy);color:#fff}
-  .ec.on::before{content:"✓ "}
-  .elig-res{margin-top:14px;border-radius:14px;padding:0 16px;max-height:0;overflow:hidden;background:#E8F7EF;color:#0E6B45;font-weight:700;font-size:15px;transition:max-height .35s, padding .35s}
-  .elig-res.show{max-height:260px;padding:14px 16px}
-  .elig-res big{display:block;font-size:19px;font-weight:900;color:#0B5A3A;margin-bottom:4px}
-  .elig-res ul{list-style:none;font-weight:600;font-size:14px;display:grid;gap:3px}
-  .elig-res.ask{background:#FFF6DC;color:#7A5200}
-  .elig-res.ask big{color:#6B4700}
-  .elig-res a{display:inline-block;margin-top:10px;background:var(--joy);color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:800}
-  .paths{margin-top:16px}
+  .paths{margin-top:26px}
   .confetti{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:60;pointer-events:none;animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
 
@@ -528,8 +512,6 @@
     .vs-row{grid-template-columns:.9fr 1fr 1fr}
     .vs-row > div{padding:14px 10px;font-size:13px}
     .vs-row:first-child > div{padding:14px 10px;font-size:13px}
-    .elig{padding:18px}
-    .ec{font-size:13px;padding:8px 12px}
   }
 
   /* ===== SEO 정리 ===== */
@@ -583,6 +565,55 @@
     .feat-l,.feat-r{padding:24px}
     .feat .price strong{font-size:44px}
   }
+
+  /* ===== 영수증 절약 계산기 ===== */
+  .hero-grid > div{min-width:0}
+  .receipt-wrap{margin-top:26px;max-width:500px;filter:drop-shadow(0 16px 30px rgba(20,50,120,.16))}
+  .receipt{background:#fff;padding:30px 26px 30px;font-variant-numeric:tabular-nums;
+    --z:14px;
+    -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--z) 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/var(--z) 51% repeat-x;
+            mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--z) 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/var(--z) 51% repeat-x}
+  .r-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  .r-head b{font-size:16px;font-weight:900;letter-spacing:-.3px}
+  .r-head span{font-size:12px;color:var(--ink-2);font-weight:700}
+  .r-in{display:block;margin-top:16px}
+  .r-in > span:first-child{display:block;font-size:14px;font-weight:700;color:var(--ink-2);margin-bottom:8px}
+  .r-field{display:flex;align-items:center;gap:8px;border:2px solid var(--joy);border-radius:14px;padding:6px 16px;background:var(--joy-tint)}
+  .r-field input{flex:1;min-width:0;width:100%;border:0;background:transparent;font:inherit;font-size:30px;font-weight:900;color:var(--ink);letter-spacing:-1px;text-align:right;outline:none;font-variant-numeric:tabular-nums}
+  .r-field em{font-style:normal;font-size:18px;font-weight:800}
+  .r-field:focus-within{box-shadow:0 0 0 4px rgba(47,95,230,.18)}
+  .r-chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .r-chips button{flex:1;min-width:60px;border:1.5px solid var(--line);border-radius:10px;padding:7px 0;font-size:13px;font-weight:800;background:var(--cream);color:var(--ink-2)}
+  .r-chips button:hover,.r-chips button.on{border-color:var(--joy);color:var(--joy);background:#fff}
+  .r-cut{border-top:2px dashed #CFD8E8;margin:18px -26px}
+  .r-lines,.r-total{list-style:none;display:grid;gap:9px}
+  .r-lines li,.r-total li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px}
+  .r-lines li span{color:var(--ink-2)}
+  .r-lines li b{font-weight:700}
+  .r-lines i,.r-total i{font-style:normal}
+  .r-lines .diff b{color:var(--joy);font-weight:900}
+  .r-total li{font-size:17px}
+  .r-total li span{font-weight:800}
+  .r-total li b{font-weight:900}
+  .r-total li.big{margin-top:6px;padding:14px 16px;border-radius:14px;background:var(--ink);color:#fff}
+  .r-total li.big b{font-size:26px;color:var(--sun);letter-spacing:-.8px}
+  .r-total li.big span{font-size:16px}
+  .receipt-wrap.print .r-total b{animation:pop .45s ease}
+  @keyframes pop{30%{transform:scale(1.06)}}
+  .receipt-wrap.zero .r-total li.big{background:var(--ink-2)}
+  .r-fun{margin-top:14px;font-size:14px;font-weight:700;text-align:center;color:var(--ink)}
+  .r-cta{display:flex;justify-content:center;align-items:center;margin-top:14px;height:52px;border-radius:999px;background:var(--joy);color:#fff;font-weight:800;font-size:16px;box-shadow:0 8px 20px rgba(47,95,230,.3);transition:transform .15s}
+  .r-cta:hover{transform:translateY(-1px)}
+  .r-foot{margin-top:18px;text-align:center}
+  .barcode{height:34px;margin:0 auto 8px;width:70%;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px,var(--ink) 13px 14px,transparent 14px 17px);opacity:.85}
+  .r-foot small{font-size:11.5px;color:var(--ink-2);line-height:1.5;display:block}
+  @media (max-width:600px){
+    .receipt{padding:26px 18px}
+    .r-cut{margin:16px -18px}
+    .r-field input{font-size:26px}
+    .r-total li.big b{font-size:22px}
+    .receipt-wrap{max-width:none}
+  }
 </style>
 </head>
 <body>
@@ -594,7 +625,7 @@
   <div class="wrap nav">
     <a href="./" class="logo" aria-label="조이모바일 홈"><img src="assets/joy-mascot.webp" width="38" height="38" alt="조이모바일 로고"><span>조이<b>모바일</b></span></a>
     <nav class="menu">
-      <a href="https://www.n-telecom.co.kr/joymobile" target="_blank" rel="noopener">셀프개통</a><a href="#elig">개통 가능 확인</a><a href="#plans">요금제</a><a href="#prep">유심 구매</a><a href="#faq">자주 묻는 질문</a>
+      <a href="https://www.n-telecom.co.kr/joymobile" target="_blank" rel="noopener">셀프개통</a><a href="#receipt">절약 계산기</a><a href="#plans">요금제</a><a href="#prep">유심 구매</a><a href="#faq">자주 묻는 질문</a>
     </nav>
     <div class="nav-cta">
       <a href="tel:01044862532" class="btn btn-line btn-sm">📞 010-4486-2532</a>
@@ -613,19 +644,30 @@
       <p class="hero-title"><span class="rot-line"><span class="rot" id="rot" aria-live="off">미납이 있어도</span></span><span class="big">오늘, 내 명의 폰<br>다시 켜세요</span></p>
       <p class="lead"><span class="hl">다른 통신사 미납이 있어도, 쓰던 폰 그대로.</span><br>집에서 셀프개통하고, 막히면 카톡·전화로 도와드려요.</p>
 
-      <div class="elig" id="elig">
-        <div class="elig-q">내 상황, 개통 될까? 눌러보세요 👇 <small>여러 개 선택 가능</small></div>
-        <div class="elig-chips">
-          <button class="ec" data-k="misnap">다른 통신사 미납이 있어요</button>
-          <button class="ec" data-k="credit">신용불량·연체가 있어요</button>
-          <button class="ec" data-k="phone">쓰던 폰 그대로 쓸래요</button>
-          <button class="ec" data-k="number">쓰던 번호 그대로 쓸래요</button>
-          <button class="ec" data-k="quality">알뜰폰 품질이 걱정돼요</button>
-          <button class="ec" data-k="foreign">외국인이에요</button>
-          <button class="ec" data-k="minor">미성년자예요</button>
-          <button class="ec" data-k="cert">본인인증이 안 돼요</button>
+      <div class="receipt-wrap reveal-skip" id="receipt">
+        <div class="receipt">
+          <div class="r-head"><b>🧾 조이모바일 절약 영수증</b><span id="rDate"></span></div>
+          <label class="r-in" for="myBill"><span>지금 쓰는 요금제, 한 달에 얼마 내세요?</span>
+            <span class="r-field"><input id="myBill" type="text" inputmode="numeric" autocomplete="off" value="75,000" aria-describedby="rNote"><em>원</em></span></label>
+          <div class="r-chips" aria-label="자주 쓰는 요금">
+            <button type="button" data-v="55000">5.5만</button><button type="button" data-v="69000">6.9만</button><button type="button" data-v="89000">8.9만</button><button type="button" data-v="110000">11만</button>
+          </div>
+          <div class="r-cut"></div>
+          <ul class="r-lines">
+            <li><span>지금 요금제</span><b>월 <i id="rNow">75,000</i>원</b></li>
+            <li><span>조이모바일 선불 LTE 396</span><b>월 39,600원</b></li>
+            <li class="diff"><span>한 달에</span><b><i id="rMonth">35,400</i>원 절약</b></li>
+          </ul>
+          <div class="r-cut"></div>
+          <ul class="r-total" aria-live="polite">
+            <li><span>6개월에</span><b><i data-m="6">212,400</i>원 절약</b></li>
+            <li><span>12개월에</span><b><i data-m="12">424,800</i>원 절약</b></li>
+            <li class="big"><span>36개월에</span><b><i data-m="36">1,274,400</i>원 절약</b></li>
+          </ul>
+          <p class="r-fun" id="rFun"></p>
+          <a class="r-cta" href="https://www.n-telecom.co.kr/joymobile" target="_blank" rel="noopener">이만큼 아끼러 가기 →</a>
+          <div class="r-foot"><div class="barcode" aria-hidden="true"></div><small id="rNote">선불 LTE 396(월 39,600원) 기준 · 부가서비스 제외 · 데이터 10.3GB+3Mbps, 통화·문자 무제한</small></div>
         </div>
-        <div class="elig-res" id="eligRes" aria-live="polite"></div>
       </div>
 
       <div class="paths">
@@ -671,38 +713,6 @@
     </div>
     <p class="pain-punch reveal">조이모바일 선불이라면<br><em>다시 개통할 수 있어요.</em></p>
     <div class="pain-cta reveal"><a href="https://www.n-telecom.co.kr/joymobile" class="btn btn-joy" target="_blank" rel="noopener">지금 바로 내 명의로 개통하기 →</a></div>
-  </div>
-</section>
-
-<!-- 절약 계산기 -->
-<section class="sec" id="calc">
-  <div class="wrap">
-    <div class="eyebrow">통신비 계산기</div>
-    <h2>지금 통신비, 1년이면 얼마나 아낄까요?</h2>
-    <p class="sub">슬라이더를 움직여 지금 내는 월 요금을 맞춰 보세요.</p>
-    <div class="calc reveal">
-      <div class="calc-in">
-        <label for="bill">지금 내는 월 통신비</label>
-        <div class="bill"><span id="billV">75,000</span><small>원</small></div>
-        <input type="range" id="bill" min="30000" max="130000" step="1000" value="75000">
-        <div class="ticks"><span>3만원</span><span>8만원</span><span>13만원</span></div>
-        <div class="presets">
-          <button data-v="55000">5G 기본형 5.5만</button>
-          <button data-v="69000">무제한 6.9만</button>
-          <button data-v="89000">5G 무제한 8.9만</button>
-          <button data-v="110000">프리미엄 11만</button>
-        </div>
-      </div>
-      <div class="calc-out">
-        <span class="lbl">조이모바일로 바꾸면 1년에</span>
-        <div class="save"><span id="saveV">424,800</span><small>원 절약</small></div>
-        <p class="cmp">월 <span id="billV2">75,000</span>원 → 월 <b>39,600</b>원 (선불 LTE 396)</p>
-        <p class="fun" id="fun">☕ 커피 112잔 값이에요</p>
-        <div class="calc-spacer"></div>
-        <a href="#plans" class="btn">이 요금제로 갈아타기 →</a>
-        <p class="note">※ 선불 LTE 396 월 39,600원 기준이에요. 부가서비스는 빼고 계산했어요.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -871,7 +881,7 @@
 
 <div class="float">
   <a href="https://www.n-telecom.co.kr/joymobile" class="btn btn-joy" target="_blank" rel="noopener">셀프개통<span class="pill">바로</span></a>
-  <a href="#elig" class="btn" style="background:var(--ink);color:#fff">개통 가능?</a>
+  <a href="#receipt" class="btn" style="background:var(--ink);color:#fff">절약 계산</a>
   <a href="http://pf.kakao.com/_qLfxiX/chat" target="_blank" rel="noopener" class="btn btn-kakao">카톡 상담</a>
   <a href="tel:01044862532" class="btn call" aria-label="전화 상담">📞</a>
 </div>
@@ -919,59 +929,54 @@
   }
   const timer=setInterval(tick,1000); tick();
 
-  // 절약 계산기
-  const PLAN=39600, bill=document.getElementById('bill');
+  // 영수증 절약 계산기
+  const PLAN=39600, MAX=500000;
   const fmt=n=>n.toLocaleString('ko-KR');
-  let shown=0;
-  function calc(){
-    const b=+bill.value, save=Math.max(0,(b-PLAN)*12);
-    document.getElementById('billV').textContent=fmt(b);
-    document.getElementById('billV2').textContent=fmt(b);
-    const sv=document.getElementById('saveV'), from=shown, t0=performance.now();
-    (function step(t){const k=Math.min(1,(t-t0)/400);sv.textContent=fmt(k<1?Math.round((from+(save-from)*k)/100)*100:save);if(k<1)requestAnimationFrame(step);})(t0);
-    shown=save;
-    const fun=document.getElementById('fun');
-    if(save<=0) fun.textContent='👍 이미 알뜰하게 쓰고 계세요! 데이터가 더 필요하면 카톡으로 물어보세요';
-    else if(save>=600000) fun.textContent='✈️ 제주도 왕복 항공권 '+Math.floor(save/100000)+'장 값이에요';
-    else if(save>=200000) fun.textContent='🍗 치킨 '+Math.floor(save/22000)+'마리 값이에요';
-    else fun.textContent='☕ 커피 '+Math.floor(save/4500)+'잔 값이에요';
+  const myBill=document.getElementById('myBill');
+  const d=new Date(); document.getElementById('rDate').textContent=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+  const shown={};
+  function roll(el,to){
+    const from=shown[el.dataset.m||el.id]||0, t0=performance.now(); shown[el.dataset.m||el.id]=to;
+    const step=t=>{const k=Math.min(1,(t-t0)/450), e=1-Math.pow(1-k,3);
+      el.textContent=fmt(k<1?Math.round((from+(to-from)*e)/100)*100:to); if(k<1) requestAnimationFrame(step);};
+    requestAnimationFrame(step); setTimeout(()=>{el.textContent=fmt(to);},520);
   }
-  bill.addEventListener('input',calc);
-  document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{bill.value=b.dataset.v;calc();}));
-  calc();
-
-  // 개통 가능 즉시 체크
-  const ELIG={
-    misnap:['ok','다른 통신사 미납이 있어도 → 선불은 개통돼요 (조이모바일 쪽 미납은 제외)'],
-    credit:['ok','신용불량·연체가 있어도 → 본인인증이 되면 온라인 개통돼요'],
-    phone:['ok','쓰던 폰 그대로 → 전용 유심만 끼우면 돼요 (일부 오래된 기종 제외)'],
-    number:['ok','쓰던 번호 그대로 → 번호이동으로 통신사만 옮겨요'],
-    quality:['ok','품질 걱정 → KT·LG U+ 통신망을 그대로 써서 통화 품질은 같아요'],
-    foreign:['ask','외국인은 → 여권으로는 셀프개통이 안 돼요. 카톡·전화로 방법을 안내해 드려요'],
-    minor:['ask','미성년자는 → 셀프개통이 안 되고 보호자 서류가 필요해요. 카톡·전화로 문의해 주세요'],
-    cert:['ask','본인인증이 안 되면 → 카톡·전화로 문의하면 도와드려요']
-  };
-  const res=document.getElementById('eligRes');
   function burst(){
     const colors=['#2F5FE6','#FFC233','#6B95F7','#FF7A8A','#22B07D'];
-    for(let i=0;i<40;i++){const c=document.createElement('i');c.className='confetti';
+    for(let i=0;i<36;i++){const c=document.createElement('i');c.className='confetti';
       c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];
       c.style.animationDuration=(1.4+Math.random()*1.4)+'s';c.style.animationDelay=(Math.random()*.3)+'s';
       document.body.appendChild(c);setTimeout(()=>c.remove(),3500);}
   }
-  document.querySelectorAll('.ec').forEach(b=>b.addEventListener('click',()=>{
-    const wasEmpty=!document.querySelector('.ec.on');
-    b.classList.toggle('on');
-    const on=[...document.querySelectorAll('.ec.on')].map(x=>x.dataset.k);
-    if(!on.length){res.classList.remove('show');return;}
-    const ask=on.some(k=>ELIG[k][0]==='ask');
-    res.classList.toggle('ask',ask);
-    res.innerHTML='<big>'+(ask?'💬 상담으로 방법을 찾아드려요':'🎉 '+(on.length>1?'선택한 상황 모두 ':'')+'셀프개통 가능해요!')+'</big><ul>'+
-      on.map(k=>'<li>'+(ELIG[k][0]==='ok'?'✓ ':'💬 ')+ELIG[k][1]+'</li>').join('')+'</ul>'+
-      (ask?'<a href="http://pf.kakao.com/_qLfxiX/chat" target="_blank" rel="noopener">카톡으로 물어보기 →</a>':'<a href="https://www.n-telecom.co.kr/joymobile" target="_blank" rel="noopener">지금 셀프개통 시작하기 →</a>');
-    res.classList.add('show');
-    if(wasEmpty && !ask) burst();
+  let celebrated=false;
+  function receipt(){
+    const bill=Math.min(MAX,+(myBill.value.replace(/[^0-9]/g,''))||0);
+    const month=Math.max(0,bill-PLAN);
+    document.getElementById('rNow').textContent=fmt(bill);
+    roll(document.getElementById('rMonth'),month);
+    document.querySelectorAll('.r-total i').forEach(el=>roll(el,month*(+el.dataset.m)));
+    const y3=month*36, fun=document.getElementById('rFun');
+    const wrap=document.getElementById('receipt'); wrap.classList.toggle('zero',month===0);
+    if(!bill) fun.textContent='👆 지금 내는 월 요금을 넣어 보세요';
+    else if(month===0) fun.textContent='👍 이미 알뜰하게 쓰고 계세요! 데이터가 더 필요하면 카톡으로 물어보세요';
+    else if(y3>=1500000) fun.textContent='📱 36개월이면 새 휴대폰 한 대 값을 아껴요';
+    else if(y3>=600000) fun.textContent='✈️ 36개월이면 제주도 왕복 항공권 '+Math.floor(y3/100000)+'장 값이에요';
+    else if(y3>=100000) fun.textContent='🍗 36개월이면 치킨 '+Math.floor(y3/22000)+'마리 값이에요';
+    else fun.textContent='☕ 36개월이면 커피 '+Math.floor(y3/4500)+'잔 값이에요';
+    wrap.classList.remove('print'); void wrap.offsetWidth; wrap.classList.add('print');
+    if(y3>=1000000 && !celebrated && receipt.touched){celebrated=true;burst();}
+  }
+  myBill.addEventListener('input',()=>{
+    const digits=myBill.value.replace(/[^0-9]/g,'').slice(0,6);
+    myBill.value=digits?fmt(Math.min(MAX,+digits)):'';
+    receipt.touched=true; receipt();
+  });
+  myBill.addEventListener('focus',()=>myBill.select());
+  document.querySelectorAll('.r-chips button').forEach(b=>b.addEventListener('click',()=>{
+    myBill.value=fmt(+b.dataset.v); document.querySelectorAll('.r-chips button').forEach(x=>x.classList.toggle('on',x===b));
+    receipt.touched=true; receipt();
   }));
+  receipt();
 
   // 스크롤 등장 + 공감 섹션 취소선
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
