@@ -297,6 +297,7 @@
   .logo b{color:var(--joy)}
   .menu{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:600;color:var(--ink-2)}
   .menu a:hover{color:var(--joy)}
+  html{scroll-padding-top:80px}
   .nav-cta{display:flex;gap:8px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap;transition:transform .15s, box-shadow .15s}
   .btn:hover{transform:translateY(-1px)}
@@ -428,7 +429,14 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width:960px){
-    .menu{display:none}
+    /* 모바일: 메뉴를 헤더 아래 가로 스크롤 탭 줄로 */
+    .nav{flex-wrap:wrap;height:auto;row-gap:0;padding-top:10px}
+    .nav-cta{margin-left:auto}
+    .menu{order:3;flex:0 0 100%;margin:8px 0 0;gap:6px;overflow-x:auto;white-space:nowrap;padding:0 0 10px;font-size:13.5px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .menu::-webkit-scrollbar{display:none}
+    .menu a{flex:none;padding:7px 13px;border-radius:999px;background:var(--cream);border:1px solid var(--line)}
+    .menu a.on{background:var(--joy);border-color:var(--joy);color:#fff}
+    html{scroll-padding-top:120px}
     .hero-grid{grid-template-columns:1fr}
     .mascot-box{order:-1;max-width:230px;margin:0 auto}
     .bubble{display:none}
@@ -1334,6 +1342,14 @@
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
+
+// 모바일 탭 줄: 지금 보고 있는 섹션 표시
+(()=>{const menu=document.querySelector('.menu');if(!menu||!('IntersectionObserver' in window))return;
+const links=[...menu.querySelectorAll('a[href^="#"]')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
+links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);
+if(on&&menu.scrollWidth>menu.clientWidth)menu.scrollTo({left:a.offsetLeft-menu.offsetLeft-16,behavior:'smooth'})});});},{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)io.observe(t)});})();
 </script>
 </body>
 </html>
