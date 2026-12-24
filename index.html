@@ -338,8 +338,6 @@
   .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(31,157,107,.15)}
 
   .mascot-box{position:relative;display:flex;justify-content:center}
-  .bubble{position:absolute;bottom:4%;left:-4%;z-index:2;background:#fff;border-radius:18px 18px 18px 4px;padding:12px 16px;font-weight:700;font-size:15px;box-shadow:var(--shadow)}
-  .bubble small{display:block;font-weight:500;color:var(--ink-2);font-size:13px}
   .mascot{width:min(440px,100%);height:auto;aspect-ratio:1;clip-path:circle(48.5% at 50% 50%);filter:drop-shadow(0 20px 40px rgba(20,50,120,.18));animation:bob 4s ease-in-out infinite}
   .logo img{border-radius:50%;background:#E6EFFF;display:block}
   @keyframes bob{50%{transform:translateY(-10px)}}
@@ -443,7 +441,6 @@
     html{scroll-padding-top:120px}
     .hero-grid{grid-template-columns:1fr}
     .mascot-box{order:-1;max-width:230px;margin:0 auto}
-    .bubble{display:none}
     .hero-title{font-size:38px}
     .check-card{grid-template-columns:1fr}
     .prep,.plans,.forwho{grid-template-columns:1fr}
@@ -500,8 +497,33 @@
   .zeros{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;font-weight:700;color:var(--ink-2)}
   .zeros span::before{content:"✓ ";color:var(--joy);font-weight:900}
 
-  .bubble{transition:opacity .3s, transform .3s}
-  .bubble.swap{opacity:0;transform:translateY(6px)}
+
+  /* 첫 화면 오른쪽: 조이몬 카톡 대화창 */
+  .mascot-box{align-self:start;flex-direction:column;align-items:center}
+  .mascot-box .mascot{width:300px;margin-top:-6px}
+  .chat{width:100%;max-width:420px;background:#B2C7DA;border-radius:22px;box-shadow:0 18px 40px rgba(20,50,120,.16);overflow:hidden;position:relative;z-index:2}
+  .chat-top{background:rgba(255,255,255,.55);display:flex;align-items:center;gap:10px;padding:11px 14px;font-weight:800;font-size:14px}
+  .chat-top img{width:30px;height:30px;border-radius:50%;background:#E6EFFF}
+  .chat-top small{display:block;font-weight:600;font-size:11.5px;color:var(--ink-2)}
+  .chat-st{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--ok);display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .chat-st.off{color:var(--ink-2)}
+  .chat-st.off .dot{background:#9AA6BD;box-shadow:0 0 0 4px rgba(154,166,189,.2)}
+  .chat-body{padding:14px 14px 6px;display:flex;flex-direction:column;gap:8px;min-height:236px}
+  .chat-note{align-self:center;font-size:11.5px;font-weight:700;color:#3C4A60;background:rgba(255,255,255,.45);padding:3px 10px;border-radius:999px}
+  .msg{max-width:82%;padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.45;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .35s, transform .35s}
+  .msg.show{opacity:1;transform:none}
+  .msg.me{align-self:flex-end;background:var(--kakao);color:#3A1D1D;border-top-right-radius:4px}
+  .msg.joy{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+  .msg.joy b{color:var(--joy)}
+  .typing{align-self:flex-start;background:#fff;border-radius:16px;padding:10px 14px;display:none;gap:4px}
+  .typing.show{display:flex}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#9AA6BD;animation:tp 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes tp{50%{transform:translateY(-4px);opacity:.5}}
+  .chat-go{display:flex;margin:6px 14px 14px;height:44px;border-radius:12px;background:#fff;align-items:center;justify-content:center;font-weight:800;font-size:14.5px;color:#3A1D1D;gap:6px}
+  @media (hover:hover){ .chat-go:hover{background:var(--kakao)} }
+  @media (max-width:960px){ .chat{display:none} .mascot-box{align-self:auto} .mascot-box .mascot{width:min(440px,100%);margin:0} }
+  @media (prefers-reduced-motion:reduce){ .msg{opacity:1;transform:none;transition:none} .typing{display:none!important} }
 
   /* 개통 사례 흐르는 띠 */
   .marquee{background:var(--ink);color:#fff;overflow:hidden;padding:18px 0}
@@ -898,7 +920,18 @@
     </div>
 
     <div class="mascot-box">
-      <div class="bubble" id="bubble">다른 통신사 미납 있어도 OK! 🙆<small>선불이라 가능해요</small></div>
+      <div class="chat" aria-label="자주 받는 질문 대화 예시">
+        <div class="chat-top"><img src="assets/joy-mascot.webp" width="30" height="30" alt=""><div>조이모바일<small>카카오톡 상담</small></div><span class="chat-st" id="chatSt"><i class="dot"></i>상담 가능</span></div>
+        <div class="chat-body" id="chatBody">
+          <span class="chat-note">자주 받는 질문이에요</span>
+          <div class="msg me">다른 통신사 미납이 있는데 개통 돼요?</div>
+          <div class="msg joy">선불은 돼요! <b>본인인증만 되면</b> 오늘 바로 개통해요 🙆</div>
+          <div class="msg me">쓰던 폰이랑 번호 그대로요?</div>
+          <div class="msg joy">네, <b>유심만 바꿔 끼우면</b> 돼요 📲</div>
+          <div class="typing" id="chatTyping" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <a class="chat-go" href="http://pf.kakao.com/_qLfxiX/chat" target="_blank" rel="noopener">💬 나도 카톡으로 물어보기</a>
+      </div>
       <img class="mascot" src="assets/joy-mascot.webp" width="440" height="440" fetchpriority="high" decoding="async" alt="조이모바일 마스코트 조이몬 - 엄지척 하는 파란 휴대폰 캐릭터">
     </div>
   </div>
@@ -1203,10 +1236,31 @@
       void rot.offsetWidth; rot.classList.remove('in');},500);
   },2400);
 
-  // 마스코트 말풍선
-  const lines=[['다른 통신사 미납 있어도 OK! 🙆','선불이라 가능해요'],['신용불량·연체도 괜찮아요 🙌','본인인증만 되면 돼요'],['집에서 바로 개통 📱','홈페이지 셀프개통'],['쓰던 폰 그대로! 📲','유심만 바꾸면 돼요'],['막히면 조이몬 호출! 💬','카톡·전화로 도와드려요']];
-  let li=0; const bub=document.getElementById('bubble');
-  setInterval(()=>{bub.classList.add('swap');setTimeout(()=>{li=(li+1)%lines.length;bub.innerHTML=lines[li][0]+'<small>'+lines[li][1]+'</small>';bub.classList.remove('swap');},300);},3200);
+  // 조이몬 카톡 대화창: 질문·답이 차례로 올라와요 (PC에서만 보임)
+  (()=>{
+    const body=document.getElementById('chatBody'); if(!body) return;
+    const ms=[...body.querySelectorAll('.msg')], ty=document.getElementById('chatTyping'), st=document.getElementById('chatSt');
+    function status(){ // 상담 시간: 평일 09:30–18:30 (점심 12:30–14:30)
+      const d=new Date(), m=d.getHours()*60+d.getMinutes(), wk=d.getDay()>0&&d.getDay()<6;
+      const on=wk&&m>=570&&m<1110&&!(m>=750&&m<870), lunch=wk&&m>=750&&m<870;
+      st.classList.toggle('off',!on);
+      st.lastChild.textContent=on?'상담 가능':lunch?'점심시간 · 14:30부터 답해요':'남겨 주시면 답해 드려요';
+    }
+    status(); setInterval(status,60000);
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(min-width:961px)').matches){ ms.forEach(m=>m.classList.add('show')); return; }
+    let T=[];
+    function play(){
+      T.forEach(clearTimeout); T=[]; ms.forEach(m=>m.classList.remove('show')); ty.classList.remove('show');
+      let t=500;
+      ms.forEach(m=>{
+        if(m.classList.contains('joy')){ T.push(setTimeout(()=>{m.before(ty);ty.classList.add('show');},t)); t+=900; T.push(setTimeout(()=>{ty.classList.remove('show');m.classList.add('show');},t)); }
+        else T.push(setTimeout(()=>m.classList.add('show'),t));
+        t+=1000;
+      });
+      T.push(setTimeout(play,t+6000));
+    }
+    play();
+  })();
 
   // 오늘 마감 카운트다운 (신규 개통 08:00–21:50)
   const cd=document.getElementById('cd'), tb=document.getElementById('topbar'), live=document.getElementById('liveTxt');
